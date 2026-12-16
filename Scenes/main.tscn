@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b4fxfqknyt1t2" path="res://Scenes/pipe.tscn" id="2_kry3j"]
 [ext_resource type="PackedScene" uid="uid://dgwukq4wkt323" path="res://Scenes/bird.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://ctiub5b5qtdfh" path="res://Scenes/ground.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://c6r42lwbtqevq" path="res://Scenes/game_over.tscn" id="6_21xkr"]
 
 [node name="Main" type="Node" unique_id=1498549245]
 script = ExtResource("1_8gbba")
@@ -34,5 +35,8 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
 text = "SCORE: 0"
 
+[node name="GameOver" parent="." unique_id=1667891838 instance=ExtResource("6_21xkr")]
+
 [connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="restart" from="GameOver" to="." method="_on_game_over_restart"]

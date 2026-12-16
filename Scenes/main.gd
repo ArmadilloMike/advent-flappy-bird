@@ -25,6 +25,7 @@ func new_game():
 	score = 0
 	scroll = 0
 	$ScoreLabel.text = "SCORE: " + str(score)
+	$GameOver.hide()
 	pipes.clear()
 	generate_pipes()
 	$Bird.reset()
@@ -82,6 +83,7 @@ func check_top():
 		
 func stop_game():
 	$PipeTimer.stop()
+	$GameOver.show()
 	$Bird.flying = false
 	game_running = false
 	game_over = true
@@ -93,3 +95,7 @@ func bird_hit():
 func _on_ground_hit() -> void:
 	$Bird.falling = false
 	stop_game()
+
+
+func _on_game_over_restart() -> void:
+	new_game()
