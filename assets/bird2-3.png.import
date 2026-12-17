@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bimaytq1al1vx"
-path="res://.godot/imported/bird1.png-a83dadb1b9374dc95e0d1b7a95119b58.ctex"
+uid="uid://duy35l702kva2"
+path="res://.godot/imported/bird2-3.png-e02abd02a37249304b6f0fa0c89ce4ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bird1.png"
-dest_files=["res://.godot/imported/bird1.png-a83dadb1b9374dc95e0d1b7a95119b58.ctex"]
+source_file="res://assets/bird2-3.png"
+dest_files=["res://.godot/imported/bird2-3.png-e02abd02a37249304b6f0fa0c89ce4ac.ctex"]
 
 [params]
 
