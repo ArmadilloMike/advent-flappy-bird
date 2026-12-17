@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dgwukq4wkt323" path="res://Scenes/bird.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://ctiub5b5qtdfh" path="res://Scenes/ground.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c6r42lwbtqevq" path="res://Scenes/game_over.tscn" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://cyyhvwci5qnaq" path="res://Scenes/bird2.tscn" id="7_6bp64"]
 
 [node name="Main" type="Node" unique_id=1498549245]
 script = ExtResource("1_8gbba")
@@ -15,7 +16,7 @@ pipe_scene = ExtResource("2_kry3j")
 texture = ExtResource("1_jjgbg")
 offset = Vector2(432, 384)
 
-[node name="Bird" parent="." unique_id=487842814 instance=ExtResource("3_jjvhh")]
+[node name="Bird1" parent="." unique_id=487842814 instance=ExtResource("3_jjvhh")]
 
 [node name="Ground" parent="." unique_id=63409687 instance=ExtResource("4_jjvhh")]
 z_index = 1
@@ -36,6 +37,8 @@ theme_override_font_sizes/font_size = 40
 text = "SCORE: 0"
 
 [node name="GameOver" parent="." unique_id=1667891838 instance=ExtResource("6_21xkr")]
+
+[node name="Bird2" parent="." unique_id=134972017 instance=ExtResource("7_6bp64")]
 
 [connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]

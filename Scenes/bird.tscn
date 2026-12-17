@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dgwukq4wkt323"]
 
 [ext_resource type="Script" uid="uid://bqfgvhy7jkvy4" path="res://Scenes/bird.gd" id="1_vl8r2"]
-[ext_resource type="Texture2D" uid="uid://bimaytq1al1vx" path="res://assets/bird1.png" id="2_rr33m"]
-[ext_resource type="Texture2D" uid="uid://dfnet7l62ssbc" path="res://assets/bird2.png" id="3_xf4a6"]
-[ext_resource type="Texture2D" uid="uid://bcmgj7htr8kip" path="res://assets/bird3.png" id="4_pfwoh"]
+[ext_resource type="Texture2D" uid="uid://bimaytq1al1vx" path="res://assets/bird1-1.png" id="2_rr33m"]
+[ext_resource type="Texture2D" uid="uid://dfnet7l62ssbc" path="res://assets/bird1-2.png" id="3_xf4a6"]
+[ext_resource type="Texture2D" uid="uid://bcmgj7htr8kip" path="res://assets/bird1-3.png" id="4_pfwoh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_om1ab"]
 animations = [{
@@ -26,7 +26,7 @@ animations = [{
 radius = 18.0
 height = 52.0
 
-[node name="Bird" type="CharacterBody2D" unique_id=487842814]
+[node name="Bird1" type="CharacterBody2D" unique_id=487842814]
 script = ExtResource("1_vl8r2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=261678994]

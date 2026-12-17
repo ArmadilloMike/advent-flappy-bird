@@ -11,6 +11,8 @@ var ground_height : int
 var pipes : Array
 const PIPE_DELAY : int = 100
 const PIPE_RANGE : int = 200
+var bird_one_dead : bool = false
+var bird_two_dead : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,23 +31,33 @@ func new_game():
 	get_tree().call_group("pipes", "queue_free")
 	pipes.clear()
 	generate_pipes()
-	$Bird.reset()
+	bird_one_dead = false
+	bird_two_dead = false
+	$Bird1.reset()
+	$Bird2.reset()
 	
 func _input(event):
 	if game_over == false:
-		if event is InputEventMouseButton:
-			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-				if game_running == false:
-					start_game()
-				else:
-					if $Bird.flying:
-						$Bird.flap()
-						check_top()
+		if event is InputEventMouseButton and event.pressed:
+			# Start the game on either left or right click
+			if game_running == false and (event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT):
+				start_game()
+			else:
+				# Left click controls Bird 1
+				if event.button_index == MOUSE_BUTTON_LEFT and $Bird1.flying and not bird_one_dead:
+					$Bird1.flap()
+					check_top($Bird1)
+				# Right click controls Bird 2
+				elif event.button_index == MOUSE_BUTTON_RIGHT and $Bird2.flying and not bird_two_dead:
+					$Bird2.flap()
+					check_top($Bird2)
+
 func start_game():
 	game_running = true
-	$Bird.flying = true
-	$Bird.flap()
-	# start pipe timer
+	$Bird1.flying = true
+	$Bird2.flying = true
+	$Bird1.flap()
+	$Bird2.flap()
 	$PipeTimer.start()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -55,11 +67,10 @@ func _process(delta: float) -> void:
 		# reset scroll
 		if scroll >= screen_size.x:
 			scroll = 0
-		# move groud node
+		# move ground node
 		$Ground.position.x = -scroll
 		for pipe in pipes:
 			pipe.position.x -= SCROLL_SPEED
-
 
 func _on_pipe_timer_timeout() -> void:
 	generate_pipes()
@@ -68,6 +79,7 @@ func generate_pipes():
 	var pipe = pipe_scene.instantiate()
 	pipe.position.x = screen_size.x + PIPE_DELAY
 	pipe.position.y = (screen_size.y - ground_height) / 2 + randi_range(-PIPE_RANGE, PIPE_RANGE)
+	# Pass the bird that hit the pipe into the signal callback
 	pipe.hit.connect(bird_hit)
 	pipe.scored.connect(scored)
 	add_child(pipe)
@@ -77,26 +89,45 @@ func scored():
 	score += 1
 	$ScoreLabel.text = "SCORE: " + str(score)
 
-func check_top():
-	if $Bird.position.y < 0:
-		$Bird.falling = true
+func check_top(bird):
+	if bird.position.y < 0:
+		kill_bird(bird)
+
+func kill_bird(bird):
+	if bird == $Bird1 and not bird_one_dead:
+		bird_one_dead = true
+		$Bird1.falling = true
+		$Bird1.flying = false
+	elif bird == $Bird2 and not bird_two_dead:
+		bird_two_dead = true
+		$Bird2.falling = true
+		$Bird2.flying = false
+		
+	check_game_over()
+
+func check_game_over():
+	if bird_one_dead and bird_two_dead:
 		stop_game()
 		
 func stop_game():
 	$PipeTimer.stop()
 	$GameOver.show()
-	$Bird.flying = false
+	$Bird1.flying = false
+	$Bird2.flying = false
 	game_running = false
 	game_over = true
 
-func bird_hit():
-	$Bird.falling = true
-	stop_game()
+# Make sure your Pipe and Ground scripts emit the body/bird that collided!
+func bird_hit(body):
+	kill_bird(body)
 
-func _on_ground_hit() -> void:
-	$Bird.falling = false
-	stop_game()
-
+func _on_ground_hit(body) -> void:
+	if body == $Bird1:
+		$Bird1.falling = false
+		kill_bird($Bird1)
+	elif body == $Bird2:
+		$Bird2.falling = false
+		kill_bird($Bird2)
 
 func _on_game_over_restart() -> void:
 	new_game()
