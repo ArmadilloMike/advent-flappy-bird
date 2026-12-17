@@ -34,6 +34,6 @@ sprite_frames = SubResource("SpriteFrames_om1ab")
 animation = &"flying"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=246551093]
-position = Vector2(1, 5)
+position = Vector2(1, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_bo1nx")

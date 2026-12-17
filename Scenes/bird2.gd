@@ -8,6 +8,8 @@ var falling : bool = false
 const START_POS = Vector2(100, 400)
 
 func _ready():
+	collision_layer = 1 # This bird is on Layer 1
+	collision_mask = 2  # This bird only collides with Layer 2
 	reset()
 	
 func reset():

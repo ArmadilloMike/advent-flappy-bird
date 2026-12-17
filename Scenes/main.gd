@@ -38,19 +38,18 @@ func new_game():
 	
 func _input(event):
 	if game_over == false:
-		if event is InputEventMouseButton and event.pressed:
-			# Start the game on either left or right click
-			if game_running == false and (event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT):
+		if game_running == false:
+			if (event is InputEventMouseButton and event.pressed and (event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT)) \
+			or (event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_W or event.keycode == KEY_UP)):
 				start_game()
-			else:
-				# Left click controls Bird 1
-				if event.button_index == MOUSE_BUTTON_LEFT and $Bird1.flying and not bird_one_dead:
-					$Bird1.flap()
-					check_top($Bird1)
-				# Right click controls Bird 2
-				elif event.button_index == MOUSE_BUTTON_RIGHT and $Bird2.flying and not bird_two_dead:
-					$Bird2.flap()
-					check_top($Bird2)
+		elif event is InputEventKey and event.pressed and not event.echo:
+			if event.keycode == KEY_W and $Bird1.flying and not bird_one_dead:
+				$Bird1.flap()
+				check_top($Bird1)
+			elif event.keycode == KEY_UP and $Bird2.flying and not bird_two_dead:
+				$Bird2.flap()
+				check_top($Bird2)
+
 
 func start_game():
 	game_running = true
