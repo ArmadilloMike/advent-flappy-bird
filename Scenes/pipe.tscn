@@ -18,7 +18,7 @@ size = Vector2(72, 524)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hnit7"]
 size = Vector2(38, 233)
 
-[node name="Pipe" type="Area2D" unique_id=816192925]
+[node name="Pipe" type="Area2D" unique_id=816192925 groups=["pipes"]]
 script = ExtResource("1_hnit7")
 
 [node name="Lower" type="Sprite2D" parent="." unique_id=85622682]

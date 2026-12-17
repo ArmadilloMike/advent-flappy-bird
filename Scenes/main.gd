@@ -26,6 +26,7 @@ func new_game():
 	scroll = 0
 	$ScoreLabel.text = "SCORE: " + str(score)
 	$GameOver.hide()
+	get_tree().call_group("pipes", "queue_free")
 	pipes.clear()
 	generate_pipes()
 	$Bird.reset()
